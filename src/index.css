@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: 'DM Sans', sans-serif; color: #0f172a; background: #f7fbfd; font-synthesis: none; }
+body { margin: 0; min-width: 320px; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+@layer components {
+  .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .button-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-sky-500/20 transition duration-200 hover:-translate-y-0.5 hover:bg-sky-600 hover:shadow-sky-500/30 active:translate-y-0; }
+  .button-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md; }
+  .icon-button { @apply inline-flex items-center justify-center rounded-lg p-2 transition hover:bg-slate-100; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10; }
+  .label { @apply mb-1.5 block text-xs font-bold text-slate-600; }
+}
+@keyframes scale-in { from { opacity: 0; transform: scale(.97) translateY(5px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.animate-scale-in { animation: scale-in .2s ease-out both; }
+@media print {
+  body { background: white; }
+  aside, header, .button-primary, .button-secondary, #printable-report > div:first-child button, #printable-report > div:nth-child(2) { display: none !important; }
+  #printable-report { padding: 0 !important; }
+  #printable-report > div { border-color: #ddd !important; box-shadow: none !important; }
+  .bg-slate-950 { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
